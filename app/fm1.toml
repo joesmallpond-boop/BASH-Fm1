@@ -1,0 +1,12 @@
+name = "BASHSEQ"
+id_prefix = "FM-1_77"
+usb_manufacturer = "Kalabash"
+usb_product = "BASH SEQ FM-1"
+words = "words.tsv"
+ble = false                    # USB only: the tightest clock, and the smallest firmware
+usb_audio_in = false           # Live sees one clean MIDI port; the sounds are for the headphones and speaker
+usb_audio_out = false
+midi_stamp = true              # each MIDI clock is timed as it lands (engine.c follows Live by it)
+licence = "MPL-2.0"
+tagline = "Ten sequencers in one: locked to Ableton Live, or on its own"
+author = "Kalabash"

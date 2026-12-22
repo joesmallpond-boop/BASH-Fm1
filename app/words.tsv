@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MPL-2.0
+# words for a screen reader: text on the screen <TAB> what to say
+BASH SEQ	bash seek
