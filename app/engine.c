@@ -375,7 +375,7 @@ static void acid_gen(acid_t *s, uint32_t i, uint32_t seed, int algo, float densi
     } else if (algo == 2) {                                              /* counterpoint: chords and a bass line */
         uint32_t bar = i / 16u, half = i / 8u;
         int fast = unitf(seed, half, sa_harmonyChaos) < t * 0.5f, bass;
-        int deg = pickw(W_PROG, unitf(seed, fast ? half + 0x10000u : bar, sa_harmony));
+        int deg = pickw(W_PROG, unitf(seed, fast ? half + (1u << 16) : bar, sa_harmony));
         int root = k_step(k, base + 12, deg);
         s->note = root;
         s->ch[0] = k_step(k, root, 2);

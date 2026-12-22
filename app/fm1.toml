@@ -6,6 +6,7 @@ words = "words.tsv"
 ble = false                    # USB only: the tightest clock, and the smallest firmware
 usb_audio_in = false           # Live sees one clean MIDI port; the sounds are for the headphones and speaker
 usb_audio_out = false
+usb_serial = true              # a computer sees its own device, not another firmware's
 midi_stamp = true              # each MIDI clock is timed as it lands (engine.c follows Live by it)
 licence = "MPL-2.0"
 tagline = "Ten sequencers in one: locked to Ableton Live, or on its own"
