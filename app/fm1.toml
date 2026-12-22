@@ -10,3 +10,6 @@ midi_stamp = true              # each MIDI clock is timed as it lands (engine.c 
 licence = "MPL-2.0"
 tagline = "Ten sequencers in one: locked to Ableton Live, or on its own"
 author = "Kalabash"
+description = "Ten sequencers in one firmware: step, generative acid, algorithmic, interval rows, Euclidean, groove, stages, grid, shift register and arpeggiator. In Ableton mode Live sets the tempo, transport and key; standalone, the FM-1 plays its own sounds."
+tags = ["sequencer", "midi"]
+repo = "https://github.com/joesmallpond-boop/BASH-Fm1"
