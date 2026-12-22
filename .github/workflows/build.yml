@@ -1,0 +1,42 @@
+# Builds the installable firmware (bashseq.fwsc) and puts it on the build-output branch.
+# fm1-base is pinned to a commit; its setup script checks JieLi's compiler against a recorded SHA-256 before use.
+name: Build firmware
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'build.sh', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build-output
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch fm1-base and the toolchain
+        run: |
+          set -eu
+          git clone -q https://github.com/charlesvestal/fm1-base "$RUNNER_TEMP/fm1-base"
+          cd "$RUNNER_TEMP/fm1-base"
+          git checkout -q 290bd39f75600e425d662f7c448562bc080bf5a1
+          git submodule update -q --init --recursive
+          sudo apt-get install -y -qq libfribidi0
+          sh tools/setup_toolchain.sh --only uv,jieli,ac79-sdk,python
+      - name: Tests
+        run: FM1_BASE="$RUNNER_TEMP/fm1-base" sh tests/run.sh
+      - name: Build
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/fm1-base/.venv/bin/python" "$RUNNER_TEMP/fm1-base/tools/build.py" "$PWD/app" 2>&1 | tee build.log
+      - name: Put the result on build-output
+        if: always()
+        run: |
+          set -eu
+          d=$(mktemp -d); cp build.log "$d/" 2>/dev/null || true
+          find app/build -maxdepth 1 -type f \( -name '*.fwsc' -o -name '*.map' \) -exec cp {} "$d/" \; 2>/dev/null || true
+          (cd "$d" && sha256sum *.fwsc > SHA256SUMS 2>/dev/null || rm -f SHA256SUMS; echo "$GITHUB_SHA" > COMMIT)
+          cd "$d"; git init -q -b build-output; git config user.name github-actions; git config user.email github-actions@github.com
+          git add -A; git commit -q -m "Build of $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-output
