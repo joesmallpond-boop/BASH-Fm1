@@ -1,0 +1,27 @@
+In file included from _temp/fm1-base/device/unity.c:757:
+_temp/fm1-base/device/main_fm1.c:1503:14: warning: unused variable 'supply_t' [-Wunused-variable]
+    uint32_t supply_t = 0;                          /* (the supply's: plat_battery_charging) */
+             ^
+1 warning generated.
+warning: /home/runner/work/BASH-Fm1/BASH-Fm1/app/fm1.toml has no install, screenshot: firmware.json goes without them, and a release build refuses (docs/FIRMWARE-JSON.md)
+font T: BarlowSemiCondensed-SemiBold.ttf 10px h 12, digit adv 5, 3600 B
+font XS: BarlowSemiCondensed-SemiBold.ttf 12px h 15, digit adv 6, 7005 B
+font S: BarlowSemiCondensed-Medium.ttf 15px h 16, digit adv 7, 8576 B
+font B: BarlowSemiCondensed-Bold.ttf 15px h 16, digit adv 8, 8752 B
+font M: BarlowSemiCondensed-SemiBold.ttf 23px h 24, digit adv 12, 11832 B
+font L: BarlowSemiCondensed-Bold.ttf 31px h 32, digit adv 16, 19776 B
+font set barlow: 60782 B (approx)
+words: 1 own + 51 common -> /home/runner/work/BASH-Fm1/BASH-Fm1/app/web/words/06810629f2.json (1002 B)
+loader: image 16048 B at 0x1c0a800, bss end 0x1c15fb0
+loader: ota.bin 13739 B
+  ok    .ram_text: 1149 insns, no calls
+  ok    no 64-bit multiply inlined beside a load
+  ok    no soft-double routines (single-precision FPU only)
+  ok    image 106928 B; RAM code .ram_text 3716 B of 32768; RAM .data+.bss 30596 B of 98304; pool 69124 B of 344064
+  ok    register access: felucca-bsp only (device/, include/ and the app clean)
+parts    the screen reader  (not built in: Bluetooth MIDI, Bluetooth MIDI devices, Bluetooth audio, USB audio in, USB audio out, USB MIDI host, USB disk mode, the SD card, WiFi, the second core, velocity, pressure, screen mirroring, backup and restore, a resource region, companion services, WiFi (own stack), Ableton Link (GPL-3.0-only), WiFi access point (MODE AP), WiFi MODE JANK (open, no keys))
+app      /home/runner/work/BASH-Fm1/BASH-Fm1/app/build/bashseq.bin  106928 B
+loader   /home/runner/work/BASH-Fm1/BASH-Fm1/app/build/loader/ota.bin  13739 B
+package  /home/runner/work/BASH-Fm1/BASH-Fm1/app/build/bashseq.fwsc  616895 B, identity FM-1_7700
+build    7CC2F7B4  (FM1B_BUILD: the build a crash record names, fm1_remote.py crashes)
+about    /home/runner/work/BASH-Fm1/BASH-Fm1/app/build/firmware.json  (for firmware hubs)
