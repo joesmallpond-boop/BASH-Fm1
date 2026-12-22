@@ -10,7 +10,7 @@ tempo and key Live had.
 
  By Kalabash. MPL-2.0, built on [fm1-base](https://github.com/charlesvestal/fm1-base).
 
-**Status: tested in a simulator, not yet compiled for or run on a real FM-1.**
+**Status: builds for the FM-1 and passes its simulator tests. Not yet run on a real FM-1.**
 
 ## The sounds
 
@@ -63,7 +63,15 @@ Green on the screen means locked to Live. Amber means the FM-1's own setting.
 
 In SERIA the white keys play intervals: key 8 repeats the last note, each key to the right is one scale step further up.
 
+## Installing
+
+The latest `bashseq.fwsc` is on the [build-output branch](https://github.com/joesmallpond-boop/BASH-Fm1/tree/build-output). Load it with
+[M-Flasher](https://jvitkauskas.github.io/m-apps/flasher/). **Back up the whole flash first**: saving a project writes over
+some of what M-VAVE's firmware keeps there.
+
 ## Building
+
+GitHub builds every change to `app/`. By hand:
 
 `FM1_BASE=... ./build.sh` makes `app/build/bashseq.fwsc`. Tests: `FM1_BASE=... BASH_REPO=... sh tests/run.sh`.
 The key link device: `python3 live/make_keylink.py live`. Browser preview: `FM1_BASE=... sh web/build.sh`, then open `web/index.html`. In Chrome on a computer it can play a real
